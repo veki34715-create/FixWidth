@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Weekender · FixWidth test page</title>
+    <style>
+      * { box-sizing: border-box }
+      body {
+        margin: 0;
+        color: #172f2c;
+        background: #f5f2e9;
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      main { max-width: 720px; margin: auto; padding: 28px 20px 60px }
+      header, .row { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+      header { padding-bottom: 15px; border-bottom: 1px solid #c7c7b9 }
+      header strong { font-size: 19px; letter-spacing: -.8px }
+      small, .label { font: 600 11px/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: 1px }
+      h1 { margin: 34px 0 22px; font-size: clamp(32px, 5vw, 46px); line-height: 1.15; letter-spacing: -.05em }
+      .pass {
+        /* The only intentional defect: at 375px this box runs off the right edge. */
+        width: 580px;
+        background: #143937;
+        color: #f9f8ee;
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 12px 25px #182e281a;
+      }
+      .pass .label { color: #c9ef9a }
+      .pill { font: 600 12px/1 system-ui, sans-serif; color: #16352f; background: #c9ef9a; border-radius: 16px; padding: 7px 12px }
+      .stations { margin: 32px 0 5px }
+      .stations b { font-size: 36px; line-height: 1.2; letter-spacing: -.06em }
+      .station-line { flex: 1; height: 1px; border-top: 1px solid #9ed196; position: relative; margin-inline: 5px }
+      .station-line::after { content: ''; position: absolute; right: 0; top: -4px; background: #c9ef9a; width: 7px; height: 7px; border-radius: 50% }
+      .names { color: #e8eee8; font-size: 14px }
+      .ticket-details { margin-top: 26px; padding-top: 17px; border-top: 1px dashed #68988f }
+      .ticket-details b { display: block; font-size: 18px }
+      .ticket-details div:last-child { text-align: right }
+      .note { max-width: 510px; margin: 34px 0 0; color: #3a544f; font-size: 15px }
+      code { color: #16352f; font-weight: 700 }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><strong>Weekender</strong><small>Demo ticket</small></header>
+      <h1>Your next trip</h1>
+      <article class="pass" aria-label="Sample train ticket">
+        <div class="row"><span class="label">Regional · 014</span><span class="pill">Ready</span></div>
+        <div class="row stations"><b>ZAG</b><span class="station-line"></span><b>LJU</b></div>
+        <div class="row names"><span>Zagreb</span><span>Ljubljana</span></div>
+        <div class="row ticket-details">
+          <div><small class="label">Depart</small><b>08:12</b></div>
+          <div><small class="label">Seat</small><b>14A</b></div>
+          <div><small class="label">Arrive</small><b>10:29</b></div>
+        </div>
+      </article>
+      <p class="note"><strong>Why does the ticket run off the screen?</strong><br>
+        The <code>.pass</code> rule is 580 pixels wide, even on a phone.
+        Run FixWidth against this page to see the proposed change without editing the original.</p>
+    </main>
+  </body>
+</html>

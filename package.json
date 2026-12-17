@@ -1,0 +1,28 @@
+{
+  "name": "fixwidth",
+  "version": "0.1.0",
+  "description": "Find mobile horizontal overflow and preview CSS fixes against a local app.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "fixwidth": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md",
+    "examples",
+    "docs/preview.svg"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/serve.mjs",
+    "check": "node --check src/cli.mjs && node --check src/audit.mjs && node --check src/measure.mjs && node --check src/report.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}
